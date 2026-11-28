@@ -132,6 +132,7 @@ Personal dotfiles for my macOS laptop (backend engineer: JVM toolchain via SDKMA
 
 - `~/.localrc` and `~/.zshrc.local` — machine-specific shell config (sourced by .zshrc, not committed)
 - `~/.zshenv.local` — machine-specific env vars (sourced by .zshenv, not committed)
+- `~/.config/dotfiles/secrets` — names of env secrets (API keys) managed by `dot secret`; the values live in the macOS Keychain, service `dotfiles`, and `.zshrc` exports them via `dot secret env`. Never put a secret value in a `*.local` file or a tracked file (#192)
 - `~/.zprofile.local` — machine-specific login-shell env (sourced by .zprofile, not committed)
 - `~/.gitconfig-local` — personal git config (name, email, signing key)
 - `~/.claude/hooks/trusted-git-repos.local` — repos where Claude Code may run `git commit`/`git push` itself, one absolute path per line (not committed). This repo is always trusted without being listed; see `docs/agents/claude-automations.md` (#180)
