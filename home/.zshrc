@@ -244,6 +244,11 @@ fi
 # Load Custom Files
 ########################################################
 
+# Secrets: values in the macOS Keychain, names registered by `dot secret` (#192).
+# Exported here so every script started from a shell inherits them.
+[[ -x "$DOTFILES/bin/dot-secret" && -f "$XDG_CONFIG_HOME/dotfiles/secrets" ]] &&
+    eval "$("$DOTFILES/bin/dot-secret" env)"
+
 # Load local configurations
 [[ -f ~/.zshrc.local ]] && source ~/.zshrc.local
 [[ -f ~/.localrc ]] && source ~/.localrc
